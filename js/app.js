@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
 
-  var OUTPUT_FILENAME = 'create-test-paths.bat';
+  var OUTPUT_FILENAME = 'create-test-paths.ps1';
 
   var els = {};
   var selectedFormatId = 'ymd';
@@ -133,7 +133,7 @@
     if (total === 0) {
       setStatus('No test paths were found in this file. Review the warnings above.', 'error');
     } else {
-      setStatus('Analysis complete. Review the paths, then generate the .bat file.', 'ok');
+      setStatus('Analysis complete. Review the paths, then generate the .ps1 script.', 'ok');
     }
   }
 
@@ -277,7 +277,7 @@
     if (!currentModel) { return; }
 
     var fmt = DateFormat.getFormatById(selectedFormatId);
-    var text = BatGenerator.generate({
+    var text = Ps1Generator.generate({
       sourceFileName: currentModel.sourceFileName,
       formatPattern: fmt.pattern,
       formatLabel: fmt.label,

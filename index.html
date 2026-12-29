@@ -9,7 +9,7 @@
 <body>
 <header class="app-header">
   <h1>BAT File and Folder Generator</h1>
-  <p class="subtitle">Read an existing Windows batch script and generate a separate <code>.bat</code> file that creates the folders and empty files required for testing.</p>
+  <p class="subtitle">Read an existing Windows batch script and generate a separate PowerShell <code>.ps1</code> script that creates the folders and empty files required for testing.</p>
 </header>
 
 <main class="app-main">
@@ -47,16 +47,16 @@
         <div id="review" class="panel review hidden"></div>
 
         <div class="actions">
-          <button id="generateBtn" type="button" disabled>Generate .bat</button>
+          <button id="generateBtn" type="button" disabled>Generate .ps1</button>
         </div>
         <p id="status" class="status" role="status"></p>
 
         <div id="outputPanel" class="panel output hidden">
           <div class="output-actions">
-            <button id="downloadBtn" type="button">Download BAT</button>
+            <button id="downloadBtn" type="button">Download PS1</button>
             <button id="copyBtn" type="button" class="secondary">Copy Script</button>
           </div>
-          <pre id="scriptPreview" class="script-preview" tabindex="0" aria-label="Generated batch script"></pre>
+          <pre id="scriptPreview" class="script-preview" tabindex="0" aria-label="Generated PowerShell script"></pre>
           <p id="copyStatus" class="copy-status" role="status"></p>
         </div>
       </div>
@@ -72,7 +72,7 @@
 <script src="js/date-format.js"></script>
 <script src="js/bat-parser.js"></script>
 <script src="js/path-rules.js"></script>
-<script src="js/bat-generator.js"></script>
+<script src="js/ps1-generator.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
