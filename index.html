@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAT File and Folder Generator</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>BAT File and Folder Generator</h1>
+  <p class="subtitle">Read an existing Windows batch script and generate a separate <code>.bat</code> file that creates the folders and empty files required for testing.</p>
+</header>
+
+<main class="app-main">
+  <ol class="steps">
+
+    <li class="step">
+      <div class="step-head">
+        <span class="step-num">1</span>
+        <h2>Choose a date format</h2>
+      </div>
+      <div class="step-body">
+        <fieldset id="dateFormats" class="date-formats" aria-label="Date format"></fieldset>
+        <p class="hint">
+          Applied only to recognised date placeholders (<code>%TODAY%</code> and <code>{DATE}</code>) found in a data filename or path.
+          Batch variables such as <code>%1</code> or <code>%ERRORLEVEL%</code> are never replaced.
+        </p>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <h2>Upload, review and generate</h2>
+      </div>
+      <div class="step-body">
+        <div class="upload-row">
+          <label class="file-label" for="batFile">Choose a <code>.bat</code> or <code>.cmd</code> file</label>
+          <input type="file" id="batFile" accept=".bat,.cmd,text/plain">
+          <span id="fileName" class="file-name">No file selected</span>
+        </div>
+
+        <div id="summary" class="panel summary hidden"></div>
+        <div id="warnings" class="panel warnings hidden"></div>
+        <div id="validation" class="panel validation hidden"></div>
+        <div id="review" class="panel review hidden"></div>
+
+        <div class="actions">
+          <button id="generateBtn" type="button" disabled>Generate .bat</button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+
+        <div id="outputPanel" class="panel output hidden">
+          <div class="output-actions">
+            <button id="downloadBtn" type="button">Download BAT</button>
+            <button id="copyBtn" type="button" class="secondary">Copy Script</button>
+          </div>
+          <pre id="scriptPreview" class="script-preview" tabindex="0" aria-label="Generated batch script"></pre>
+          <p id="copyStatus" class="copy-status" role="status"></p>
+        </div>
+      </div>
+    </li>
+
+  </ol>
+</main>
+
+<footer class="app-footer">
+  <p>Client-only tool. The uploaded script is treated as plain text and is never executed.</p>
+</footer>
+
+<script src="js/date-format.js"></script>
+<script src="js/bat-parser.js"></script>
+<script src="js/path-rules.js"></script>
+<script src="js/bat-generator.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
